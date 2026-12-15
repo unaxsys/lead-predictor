@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const {forecast,duration}=require('./site/model');
+assert.deepEqual(forecast(10000,1000,40,20),[125,25,10]);
+assert.deepEqual(forecast(10001,1000,40,20),[140,28,11]);
+assert.deepEqual(forecast(0,100,20,20),[0,0,0]);
+assert.deepEqual(forecast(120,12,100,100),[10,10,10]);
+for(const args of [[-1,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0],[1,1,101,1],[NaN,1,1,1]]) assert.equal(forecast(...args),null);
+assert.equal(duration('2026-05-08','2026-11-04'),6);
+assert.equal(duration('2026-05-08','2026-05-08'),1);
+assert.equal(duration('2026-05-08','2026-05-01'),0);
