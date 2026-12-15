@@ -11,6 +11,7 @@ function render(){
   document.querySelectorAll('label span').forEach((el,i)=>el.textContent=t[i]);
   document.querySelectorAll('i').forEach(el=>el.textContent={USD:'$',EUR:'€',GBP:'£',BGN:'лв.'}[$('money').value]);
   document.querySelectorAll('output').forEach(el=>el.value=Number(el.previousElementSibling.value).toFixed(2)+'%');
+  document.querySelectorAll('input[type=range]').forEach(el=>el.style.background=`linear-gradient(to right,#b5bfce ${el.value}%,#4b586a ${el.value}%)`);
   const data = forecast(...['target','order','lead','prospect'].map(id=>$(id).valueAsNumber));
   const months = duration($('start').value,$('end').value);
   $('cards').replaceChildren();
