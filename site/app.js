@@ -27,3 +27,22 @@ function render(){
 }
 document.querySelector('main').addEventListener('input',render);
 render();
+
+function draw(data,months,t,locale){
+  const count=Math.min(12,months);
+  const max=data[0] || 1;
+  let rows='';
+  for(let i=1;i<=count;i++){
+    const m=Math.ceil(months*i/count);
+    const values=data.map(n=>Math.round(n*m/months));
+    const details=[t[11]+' #'+m,...values.map((n,j)=>t[8+j]+': '+n.toLocaleString(locale))].join('\n');
+    rows+=`<button aria-label="${details}" data-tip="${details}"><small>${m}</small>${values.map(n=>`<em style="width:${100*n/max}%"></em>`).join('')}</button>`;
+  }
+  const step=10**Math.floor(Math.log10(max/5));
+  const tick=Math.max(1,Math.round(max/6/step)*step);
+  let axis='';
+  for(let n=0;n<=max;n+=tick){
+    axis+=`<small style="left:${100*n/max}%">${Intl.NumberFormat(locale,{notation:'compact'}).format(n)} <span>${t[12]}</span></small>`;
+  }
+  $('chart').innerHTML=`<aside>${t[11]}</aside><div class="plot" style="--step:${100*tick/max}%">${rows}<footer>${axis}</footer></div>`;
+}
